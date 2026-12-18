@@ -1,0 +1,4 @@
+*venv/
+*.github/
+*.streamlit/
+*._pycache_/

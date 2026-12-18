@@ -1,0 +1,40 @@
+{
+  "catmeows": {
+    "dataset": "CatMeows",
+    "jumlah_rekaman": 440,
+    "jumlah_kelas": 3,
+    "sample_rate": 8000,
+    "skema_validasi": "Validasi silang 5 lipatan, dipisah per kucing",
+    "akurasi_nested_cv": 0.3886363636363636,
+    "balanced_accuracy_nested_cv": 0.3542739087576674,
+    "macro_f1_nested_cv": 0.34810443608895225,
+    "macro_f1_antar_lipatan_rata2": 0.3430765455688147,
+    "macro_f1_antar_lipatan_std": 0.07336338524670674,
+    "hiperparameter_akhir": {
+      "n_estimators": 200,
+      "min_samples_leaf": 1,
+      "max_features": "log2",
+      "max_depth": 12,
+      "class_weight": "balanced"
+    }
+  },
+  "catsound": {
+    "dataset": "CatSound",
+    "jumlah_rekaman": 100,
+    "jumlah_kelas": 10,
+    "sample_rate": 16000,
+    "skema_validasi": "Validasi silang berstrata 5 lipatan x 3 ulangan",
+    "akurasi_nested_cv": 0.69,
+    "balanced_accuracy_nested_cv": 0.6900000000000001,
+    "macro_f1_nested_cv": 0.680935403777509,
+    "macro_f1_antar_lipatan_rata2": 0.662,
+    "macro_f1_antar_lipatan_std": 0.1250173321317222,
+    "hiperparameter_akhir": {
+      "n_estimators": 200,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_depth": 12,
+      "class_weight": "balanced"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+streamlit
+librosa
+numpy
+pandas
+matplotlib
+soundfile
+joblib
+scikit-learn==1.6.1
