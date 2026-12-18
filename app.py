@@ -22,12 +22,14 @@ MODEL = {
         "awalan": "meows",
         "ringkas": "Mengenali konteks meong: rileks, menunggu makan, atau cemas.",
         "jumlah_kelas": "3 kondisi",
+        "ambang": 0.50,
     },
     "CatSound (10 jenis vokalisasi)": {
         "berkas": "model_catsound.joblib",
         "awalan": "sound",
         "ringkas": "Membedakan sepuluh jenis vokalisasi, dari senang hingga memanggil anak.",
         "jumlah_kelas": "10 jenis suara",
+        "ambang": 0.35,
     },
 }
 
@@ -343,16 +345,24 @@ def gambar_sinyal(hasil):
 
 
 def tampilkan_hasil(hasil, nama_model):
+    ambang = MODEL[nama_model]["ambang"]
+    yakin = hasil["peluang"] >= ambang
     st.markdown('<div class="eyebrow">Ringkasan analisis</div>', unsafe_allow_html=True)
     kiri, kanan = st.columns([1, 1.45], gap="large")
     with kiri:
         kelas = html.escape(str(hasil["kelas"]))
+        if yakin:
+            label, isi = "Kelas terprediksi", kelas
+            detail = f"Keyakinan model: {hasil['peluang']:.0%}"
+        else:
+            label, isi = "Hasil belum dapat dipastikan", "Tidak dikenali"
+            detail = f"Kemungkinan terbesar: {kelas} ({hasil['peluang']:.0%})"
         st.markdown(
             f"""
             <div class="result-card">
-                <div class="result-label">Kelas terprediksi · {html.escape(nama_model)}</div>
-                <div class="result-class">{kelas}</div>
-                <div class="result-detail">Keyakinan model: {hasil['peluang']:.0%}</div>
+                <div class="result-label">{label} · {html.escape(nama_model)}</div>
+                <div class="result-class">{isi}</div>
+                <div class="result-detail">{detail}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -362,10 +372,11 @@ def tampilkan_hasil(hasil, nama_model):
     with kanan:
         tabel = hasil["proba"].rename("Peluang").to_frame()
         st.bar_chart(tabel, horizontal=True, color="#0d827b")
-    if hasil["peluang"] < 0.5:
+    if not yakin:
         st.warning(
-            "Model belum cukup yakin dengan rekaman ini. Anggap hasil sebagai perkiraan; "
-            "coba rekaman yang lebih bersih atau lebih dekat ke sumber suara."
+            f"Keyakinan model ({hasil['peluang']:.0%}) di bawah batas {ambang:.0%}. "
+            "Rekaman ini mungkin bukan suara kucing atau berada di luar kelas yang dikenal model. "
+            "Coba rekaman yang lebih bersih dan lebih dekat ke sumber suara."
         )
     st.markdown('<div class="section-heading">Jejak audio</div>', unsafe_allow_html=True)
     st.pyplot(gambar_sinyal(hasil), use_container_width=True)
@@ -504,6 +515,7 @@ def tab_tentang():
             - **CatSound:** 100 rekaman dengan 10 jenis vokalisasi.
             - Label CatMeows merujuk pada situasi perekaman, bukan penilaian emosi secara langsung.
             - Dataset yang terbatas dan kebisingan lingkungan dapat memengaruhi generalisasi serta ketepatan.
+            - Model hanya mengenali kelas yang ada pada data latih dan tidak dirancang untuk menyaring suara non-kucing. Batas keyakinan hanya membantu menandai hasil yang meragukan, bukan memastikan sumber suara.
             - Gunakan hasil sebagai perkiraan, bukan diagnosis kesehatan atau kepastian perilaku.
             """
         )
