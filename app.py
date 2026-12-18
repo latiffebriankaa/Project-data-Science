@@ -22,14 +22,14 @@ MODEL = {
         "awalan": "meows",
         "ringkas": "Mengenali konteks meong: rileks, menunggu makan, atau cemas.",
         "jumlah_kelas": "3 kondisi",
-        "ambang": 0.50,
+        "ambang": 0.40,
     },
     "CatSound (10 jenis vokalisasi)": {
         "berkas": "model_catsound.joblib",
         "awalan": "sound",
         "ringkas": "Membedakan sepuluh jenis vokalisasi, dari senang hingga memanggil anak.",
         "jumlah_kelas": "10 jenis suara",
-        "ambang": 0.35,
+        "ambang": 0.25,
     },
 }
 
